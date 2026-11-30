@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# OS
+.DS_Store
+
+# Personal data (keep only the *.example.* files in version control)
+cv_data.json
+profile.md
+photo.*
+!*.example.*
+
+# Generated output
+applications/
+output/
+*.pdf

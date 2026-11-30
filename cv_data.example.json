@@ -1,0 +1,84 @@
+{
+  "meta": {
+    "output_filename": "applications/example_corp_frontend_engineer_2026-01.pdf",
+    "job_title_applied": "Frontend Engineer at Example Corp",
+    "job_url": "https://jobs.example.com/frontend-engineer"
+  },
+  "header": {
+    "name": "Jane Doe",
+    "role": "Frontend Engineer",
+    "email": "jane.doe@example.com",
+    "phone": "+00 000 0000000",
+    "location": "Example City, Country",
+    "linkedin": "linkedin.com/in/your-profile",
+    "github": "github.com/your-username"
+  },
+  "profile": [
+    "Frontend engineer focused on accessible, well-structured interfaces and maintainable code.",
+    "Built 12+ reusable React components for a team dashboard project and owned its API layer.",
+    "Five years of prior customer-facing work shaped a habit of turning loose requirements into",
+    "clear, testable deliverables. Comfortable with remote collaboration and async communication."
+  ],
+  "experience": [
+    {
+      "role": "Junior Frontend Developer",
+      "company": "Acme Widgets Ltd.",
+      "period": "Jan 2024 – Dec 2025",
+      "lines": [
+        "Implemented 20+ UI components in React and TypeScript for an internal admin tool.",
+        "Refactored legacy forms into a shared validation library, cutting duplicated code."
+      ],
+      "stack": "React · TypeScript · CSS Modules · REST API"
+    },
+    {
+      "role": "Customer Support Lead",
+      "company": "Sample Retail Co.",
+      "period": "Jan 2019 – Dec 2023",
+      "lines": [
+        "Led a team of 4 handling 300+ weekly customer requests across email and chat.",
+        "Documented recurring issues and proposed fixes adopted by the product team."
+      ],
+      "stack": ""
+    }
+  ],
+  "projects": [
+    {
+      "name": "TaskBoard — Collaborative Kanban App",
+      "period": "Mar 2025 – Jun 2025",
+      "lines": [
+        "Designed and built the frontend of a real-time kanban board in a team of 3.",
+        "Integrated WebSocket updates and optimistic UI for card moves and comments."
+      ],
+      "stack": "React · TypeScript · Tailwind CSS · WebSocket"
+    },
+    {
+      "name": "WeatherNow — Forecast PWA",
+      "period": "2024",
+      "lines": [
+        "Built an offline-capable weather app with service workers and cached API responses.",
+        "Rendered 7-day forecasts with lightweight SVG charts and responsive layouts."
+      ],
+      "stack": "JavaScript · PWA · SVG"
+    }
+  ],
+  "education": {
+    "school": "Example University",
+    "period": "Sep 2020 – Jun 2023",
+    "degree": "BSc Computer Science",
+    "details": "Coursework in data structures, web development, databases, and software engineering practices."
+  },
+  "skills": {
+    "technical": [
+      "React",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "REST API",
+      "WebSocket",
+      "Git"
+    ],
+    "languages": "English — Native  ·  French — B1"
+  }
+}
