@@ -13,47 +13,86 @@ Pipeline:
 ## Requirements
 
 - Python 3.10+
-- An Anthropic API key
+- An Anthropic API key ([console.anthropic.com](https://console.anthropic.com/))
 - Chromium for Playwright (only needed for JS-rendered job pages)
 
-## Setup
+## Getting started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/miguandr/cv-generator.git
+cd cv-generator
+```
+
+### 2. Create a virtual environment and install dependencies
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-playwright install chromium   # optional, for JS-heavy job boards
+playwright install chromium      # optional, for JS-heavy job boards
 ```
 
-## Configuration
+### 3. Add your API key
 
 ```bash
 cp .env.example .env
 ```
 
-Then set `ANTHROPIC_API_KEY` in `.env`.
+Open `.env` and replace `your-api-key-here` with your Anthropic API key. `.env` is git-ignored — never commit it.
 
-Create your personal input files from the examples (these real files are git-ignored):
+### 4. Write your master profile
 
 ```bash
-cp profile.example.md profile.md        # your master profile — edit with your real data
-cp cv_data.example.json cv_data.json    # optional, to test build_pdf.py directly
+cp profile.example.md profile.md
 ```
 
-`profile.md` is the source of truth: personal information, target roles, experience, education, projects, skills, languages and honest gaps. Keep the section headings from the example; the agent copies your header details from **Personal Information**. Wrap anything that should not appear in CVs yet in `<!-- INACTIVE ... -->` comments.
+Edit `profile.md` with your real data. It is the single source of truth the agent tailors from:
 
-Optional photo: place a square `photo.png` next to the scripts and it will be drawn as a circle in the CV header. Without it the header simply uses the full width.
+- **Personal Information** — name, email, phone, location, LinkedIn, GitHub. The CV header is copied from here.
+- Target roles, experience, education, projects, skills, languages and honest gaps.
 
-You can adjust `agent_instructions.md` (tailoring rules) and `cv_template.md` (format reference) to your needs.
+Keep the section headings from the example. Be detailed: the agent picks the most relevant facts for each job, and it never invents experience you didn't write down. Wrap anything that should not appear in CVs yet in `<!-- INACTIVE ... -->` comments.
+
+### 5. Add your photo (optional)
+
+Place a photo named exactly `photo.png` in the project root (next to the scripts):
+
+- Square image (e.g. 600×600 px), face centered — it is cropped into a circle in the top-right corner of the CV header.
+- PNG format.
+- Without a photo the header simply uses the full width.
+
+`photo.png` is git-ignored, so it stays on your machine.
+
+### 6. (Optional) Customize the output
+
+- `agent_instructions.md` — tailoring rules the agent follows (tone, ATS keywords, length limits).
+- `cv_template.md` — format reference for the CV sections.
+
+### 7. Test the PDF rendering
+
+Render the fictional example to check your setup without spending API credits:
+
+```bash
+python build_pdf.py --data cv_data.example.json
+```
 
 ## Usage
 
-Full pipeline:
+Generate a tailored CV from a job posting URL:
 
 ```bash
 python generate_cv.py "https://jobs.example.com/frontend-engineer"
+```
+
+Or paste the job description directly (useful when a site blocks scraping):
+
+```bash
 python generate_cv.py --text "We are hiring a Backend Engineer..."
 ```
+
+If the agent detects major gaps between the job and your profile, it asks you questions in the terminal. Your answers are appended to `profile.md` and the CV is regenerated.
 
 Individual steps:
 
@@ -66,5 +105,9 @@ python build_pdf.py --data applications/some_file.json
 
 ## Output
 
-- PDFs and their source JSON are written to `applications/` using the name `[company]_[role]_[YYYY-MM].pdf` (from `meta.output_filename`).
-- The latest generated data is also written to `cv_data.json` in the project root, so `python build_pdf.py` re-renders it after manual edits.
+- PDFs and their source JSON are written to `applications/` as `[company]_[role]_[YYYY-MM].pdf`.
+- The latest generated data is also written to `cv_data.json` in the project root. Edit it by hand and run `python build_pdf.py` to re-render.
+
+## Privacy
+
+`.env`, `profile.md`, `photo.png`, `cv_data.json` and `applications/` are git-ignored. Only the `*.example.*` files contain (fictional) sample data.
